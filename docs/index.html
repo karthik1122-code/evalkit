@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E0E10" />
+  <title>evalkit — Karthik Uppari</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a href="https://karthikuppari.vercel.app/#lab">← Karthik Uppari</a
+    ><a href="https://github.com/karthik1122-code/evalkit">Source ↗</a>
+  </header>
+  <main>
+    <div class="lead">
+      <h1>evalkit<span>.</span></h1>
+      <p>
+        Does retrieval help the same model answer more questions? Compare
+        recorded runs on the Express 5 test set and inspect the evidence.
+      </p>
+    </div>
+    <div class="controls">
+      <label>Candidate<select id="run"></select></label>
+      <button id="swap" aria-label="Swap candidate and baseline">⇄</button>
+      <label>Baseline<select id="base"></select></label>
+      <label
+        >Score<select id="metric">
+          <option value="exact">Exact match</option>
+          <option value="refusal">Refusal accuracy</option>
+          <option value="f1">Token F1</option>
+        </select></label
+      >
+    </div>
+    <section aria-label="Comparison" id="result" aria-live="polite">
+      Loading local test set…
+    </section>
+    <section class="audit">
+      <div class="sectionHead">
+        <h2>Question trace</h2>
+        <label
+          >Show<select id="filter">
+            <option value="all">All pairs</option>
+            <option value="up">Candidate wins</option>
+            <option value="down">Baseline wins</option>
+            <option value="tie">Ties</option>
+          </select></label
+        >
+      </div>
+      <p id="definition"></p>
+      <div id="trace"></div>
+    </section>
+    <footer>
+      <p>
+        Replay of saved predictions. Each bootstrap sample draws whole question
+        pairs with replacement. The percentile interval measures sampling
+        uncertainty on this small test set, not performance across all domains.
+      </p>
+      <a download href="express.json">Download data ↓</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

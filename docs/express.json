@@ -1,0 +1,1494 @@
+[
+  {
+    "id": "q01",
+    "question": "What environment variable shows Express's internal logs?",
+    "references": [
+      "DEBUG"
+    ],
+    "gold": [
+      "guide/debugging#debugging-express"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Setting the `NODE_DEBUG` environment variable to `http` makes Node.js print internal logs from the HTTP layer, such as connection handling and socket events:",
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "guide/debugging#debugging-express",
+          "guide/debugging#setting-debug-in-your-ide",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/debugging#advanced-options"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "DEBUG",
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "guide/debugging#debugging-express",
+          "guide/debugging#setting-debug-in-your-ide"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "guide/debugging#debugging-express",
+          "guide/debugging#setting-debug-in-your-ide"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q02",
+    "question": "Which package handles routing logs in Express 5, outside the express:* namespace?",
+    "references": [
+      "router"
+    ],
+    "gold": [
+      "guide/debugging#debugging-express"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Routing is handled by the separate [router](https://github.com/pillarjs/router) package, so its logs live under the `router` namespace and are not included in `express:*`.",
+        "retrieved": [
+          "guide/debugging#debugging-express",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/error-handling#the-default-error-handler",
+          "guide/debugging#debugging-the-http-layer",
+          "guide/routing#route-paths"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "router",
+        "retrieved": [
+          "guide/debugging#debugging-express",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Express",
+        "retrieved": [
+          "guide/debugging#debugging-express",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q04",
+    "question": "Which flag should you use to debug something that happens during startup?",
+    "references": [
+      "--inspect-brk"
+    ],
+    "gold": [
+      "guide/debugging#using-the-node-js-inspector"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "If you need to debug something that happens during startup, use `--inspect-brk` instead, which pauses execution on the first line until a debugger attaches.",
+        "retrieved": [
+          "guide/debugging#using-the-node-js-inspector",
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/debugging#advanced-options",
+          "guide/debugging#debugging-express"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "--inspect-brk",
+        "retrieved": [
+          "guide/debugging#using-the-node-js-inspector",
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#using-debug-in-your-own-code"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "--inspect-brk",
+        "retrieved": [
+          "guide/debugging#using-the-node-js-inspector",
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#using-debug-in-your-own-code"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q07",
+    "question": "Which environment variable sets the object inspection depth for debug output?",
+    "references": [
+      "DEBUG_DEPTH"
+    ],
+    "gold": [
+      "guide/debugging#advanced-options"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "| | `DEBUG_DEPTH` | Object inspection depth.",
+        "retrieved": [
+          "guide/debugging#advanced-options",
+          "guide/debugging#setting-debug-in-your-ide",
+          "guide/debugging#debugging-express",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#advanced-options",
+          "guide/debugging#setting-debug-in-your-ide",
+          "guide/debugging#debugging-express"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#advanced-options",
+          "guide/debugging#setting-debug-in-your-ide",
+          "guide/debugging#debugging-express"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q08",
+    "question": "How many arguments does an error-handling middleware function take?",
+    "references": [
+      "four",
+      "4"
+    ],
+    "gold": [
+      "guide/error-handling#writing-error-handlers",
+      "guide/using-middleware#error-handling-middleware",
+      "starter/faq#how-do-i-setup-an-error-handler"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Define error-handling middleware functions in the same way as other middleware functions, except with four arguments instead of three, specifically with the signature `(err, req, res, next)`:",
+        "retrieved": [
+          "guide/using-middleware#error-handling-middleware",
+          "starter/faq#how-do-i-setup-an-error-handler",
+          "guide/error-handling#writing-error-handlers",
+          "starter/faq#how-do-i-render-plain-html",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/using-middleware#error-handling-middleware",
+          "starter/faq#how-do-i-setup-an-error-handler",
+          "guide/error-handling#writing-error-handlers"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "error-handling middleware functions have four arguments instead of three",
+        "retrieved": [
+          "guide/using-middleware#error-handling-middleware",
+          "starter/faq#how-do-i-setup-an-error-handler",
+          "guide/error-handling#writing-error-handlers"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q10",
+    "question": "What environment variable value hides the stack trace from the default error handler?",
+    "references": [
+      "production",
+      "NODE_ENV=production"
+    ],
+    "gold": [
+      "guide/error-handling#the-default-error-handler"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "The stack trace is not included in the production environment.",
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/error-handling#errors-in-asynchronous-code",
+          "guide/writing-middleware#writing-middleware-for-use-in-express-apps",
+          "guide/debugging#setting-debug-in-your-ide",
+          "guide/debugging#using-debug-in-your-own-code"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "NODE_ENV",
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/error-handling#errors-in-asynchronous-code",
+          "guide/writing-middleware#writing-middleware-for-use-in-express-apps"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/error-handling#errors-in-asynchronous-code",
+          "guide/writing-middleware#writing-middleware-for-use-in-express-apps"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q11",
+    "question": "If err.status is outside the 4xx or 5xx range, what status code does the default error handler use?",
+    "references": [
+      "500"
+    ],
+    "gold": [
+      "guide/error-handling#the-default-error-handler"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "If this value is outside the 4xx or 5xx range, it will be set to 500.",
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#errors-in-asynchronous-code",
+          "guide/error-handling#working-with-callback-apis",
+          "guide/debugging#middleware-and-route-handlers"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "500",
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#errors-in-asynchronous-code"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "500",
+        "retrieved": [
+          "guide/error-handling#the-default-error-handler",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#errors-in-asynchronous-code"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q14",
+    "question": "Which kind of Express properties cannot be overridden: assigned properties or getters?",
+    "references": [
+      "assigned properties"
+    ],
+    "gold": [
+      "guide/overriding-express-api#properties"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Since properties under category 1 are dynamically assigned on the `request` and `response` objects in the context of the current request-response cycle, their behavior cannot be overridden.",
+        "retrieved": [
+          "guide/overriding-express-api#properties",
+          "guide/overriding-express-api#methods",
+          "guide/overriding-express-api#extending-the-api-in-typescript",
+          "guide/overriding-express-api#overriding-the-express-api",
+          "guide/debugging#advanced-options"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/overriding-express-api#properties",
+          "guide/overriding-express-api#methods",
+          "guide/overriding-express-api#extending-the-api-in-typescript"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/overriding-express-api#properties",
+          "guide/overriding-express-api#methods",
+          "guide/overriding-express-api#extending-the-api-in-typescript"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q15",
+    "question": "Which version of path-to-regexp does Express use for matching route paths?",
+    "references": [
+      "v8",
+      "8"
+    ],
+    "gold": [
+      "guide/routing#route-paths"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Express uses [path-to-regexp](https://www.npmjs.com/package/path-to-regexp) v8 for matching the route paths; see the path-to-regexp documentation for all the possibilities in defining route paths.",
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/routing#named-parameters",
+          "guide/routing#regular-expressions",
+          "guide/debugging#middleware-and-route-handlers",
+          "guide/routing#string-paths"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "v8",
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/routing#named-parameters",
+          "guide/routing#regular-expressions"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "v8",
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/routing#named-parameters",
+          "guide/routing#regular-expressions"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q17",
+    "question": "Which object holds the values captured by route parameters?",
+    "references": [
+      "req.params"
+    ],
+    "gold": [
+      "guide/routing#route-parameters",
+      "guide/routing#named-parameters"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "The captured values are populated in the `req.params` object, with the name of the route parameter specified in the path as their respective keys.",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#route-paths",
+          "guide/routing#wildcards",
+          "guide/routing#named-parameters",
+          "guide/writing-middleware#configurable-middleware"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "req.params",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#route-paths",
+          "guide/routing#wildcards"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "req.params",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#route-paths",
+          "guide/routing#wildcards"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q19",
+    "question": "What syntax defines an optional segment in a route path?",
+    "references": [
+      "braces",
+      "curly braces",
+      "{}"
+    ],
+    "gold": [
+      "guide/routing#optional-segments"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Use braces to define optional segments in a route path.",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#optional-segments",
+          "guide/routing#named-parameters",
+          "guide/routing#string-paths",
+          "guide/routing#route-paths"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "Named parameters capture a single path segment at their position in the URL, or part of one when combined with literal characters, as shown further below. To",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#optional-segments",
+          "guide/routing#named-parameters"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "req.params.userId",
+        "retrieved": [
+          "guide/routing#route-parameters",
+          "guide/routing#optional-segments",
+          "guide/routing#named-parameters"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q23",
+    "question": "Which method creates chainable route handlers for a single route path?",
+    "references": [
+      "app.route()",
+      "app.route"
+    ],
+    "gold": [
+      "guide/routing#app-route"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "You can create chainable route handlers for a route path by using `app.route()`.",
+        "retrieved": [
+          "guide/routing#app-route",
+          "starter/basic-routing#basic-routing",
+          "guide/routing#route-methods",
+          "guide/routing#named-parameters",
+          "guide/routing#route-paths"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "app.route()",
+        "retrieved": [
+          "guide/routing#app-route",
+          "starter/basic-routing#basic-routing",
+          "guide/routing#route-methods"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "route handlers",
+        "retrieved": [
+          "guide/routing#app-route",
+          "starter/basic-routing#basic-routing",
+          "guide/routing#route-methods"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q25",
+    "question": "Which call exits a router and passes control back out of the router instance?",
+    "references": [
+      "next('router')",
+      "next(\"router\")"
+    ],
+    "gold": [
+      "guide/using-middleware#skipping-out-of-a-router"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Use `next('router')` to skip the rest of the router's middleware functions and pass control back out of the router instance.",
+        "retrieved": [
+          "guide/using-middleware#skipping-out-of-a-router",
+          "guide/using-middleware#using-middleware",
+          "guide/using-middleware#router-level-middleware",
+          "guide/routing#express-router",
+          "guide/writing-middleware#writing-middleware-for-use-in-express-apps"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "Router-level middleware",
+        "retrieved": [
+          "guide/using-middleware#skipping-out-of-a-router",
+          "guide/using-middleware#using-middleware",
+          "guide/using-middleware#router-level-middleware"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Router-level middleware",
+        "retrieved": [
+          "guide/using-middleware#skipping-out-of-a-router",
+          "guide/using-middleware#using-middleware",
+          "guide/using-middleware#router-level-middleware"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q26",
+    "question": "Which built-in middleware parses incoming requests with JSON payloads?",
+    "references": [
+      "express.json",
+      "express.json()"
+    ],
+    "gold": [
+      "guide/using-middleware#built-in-middleware"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "- [express.json](/api/express/#expressjson) parses incoming requests with JSON payloads.",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware",
+          "guide/writing-middleware#middleware-function-validatecookies",
+          "guide/writing-middleware#example"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "Third-party middleware",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Router-level middleware",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q27",
+    "question": "Which built-in middleware parses URL-encoded payloads?",
+    "references": [
+      "express.urlencoded",
+      "express.urlencoded()"
+    ],
+    "gold": [
+      "guide/using-middleware#built-in-middleware"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "- [express.urlencoded](/api/express/#expressurlencoded) parses incoming requests with URL-encoded payloads.",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware",
+          "guide/error-handling#the-default-error-handler",
+          "starter/static-files#serving-static-files-in-express"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "Third-party middleware",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Router-level middleware",
+        "retrieved": [
+          "guide/using-middleware#built-in-middleware",
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q28",
+    "question": "What status code does a broad body parser use to reject large bodies?",
+    "references": [
+      "413"
+    ],
+    "gold": [
+      "guide/using-middleware#using-different-options-per-route"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Otherwise the broader parser reads the body first: it rejects large bodies with a `413` error, and the route's own options are ignored.",
+        "retrieved": [
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#the-default-error-handler",
+          "guide/routing#response-methods",
+          "guide/error-handling#writing-error-handlers"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/overriding-express-api#methods",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q29",
+    "question": "Which third-party middleware is used as the cookie-parsing example?",
+    "references": [
+      "cookie-parser"
+    ],
+    "gold": [
+      "guide/using-middleware#third-party-middleware"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "For a partial list of third-party middleware functions that are commonly used with Express, see the [Third-party middleware](/resources/middleware) page.",
+        "retrieved": [
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware",
+          "starter/faq#how-do-i-define-models",
+          "guide/using-middleware#built-in-middleware",
+          "guide/writing-middleware#configurable-middleware"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "Node.js",
+        "retrieved": [
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware",
+          "starter/faq#how-do-i-define-models"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Node.js",
+        "retrieved": [
+          "guide/using-middleware#third-party-middleware",
+          "guide/using-middleware#using-middleware",
+          "starter/faq#how-do-i-define-models"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q31",
+    "question": "What does the myLogger example middleware print?",
+    "references": [
+      "LOGGED"
+    ],
+    "gold": [
+      "guide/writing-middleware#middleware-function-mylogger"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "The middleware function `myLogger` simply prints a message, then passes on the request to the next middleware function in the stack by calling the `next()` function.",
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-mylogger",
+          "guide/writing-middleware#example",
+          "guide/using-middleware#middleware-sub-stacks",
+          "guide/using-middleware#multiple-route-handlers",
+          "guide/debugging#middleware-and-route-handlers"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-mylogger",
+          "guide/writing-middleware#example",
+          "guide/using-middleware#middleware-sub-stacks"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "\"myLogger\"",
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-mylogger",
+          "guide/writing-middleware#example",
+          "guide/using-middleware#middleware-sub-stacks"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q32",
+    "question": "What property does the requestTime middleware add to the request object?",
+    "references": [
+      "requestTime",
+      "req.requestTime"
+    ],
+    "gold": [
+      "guide/writing-middleware#middleware-function-requesttime"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Next, we'll create a middleware function called \"requestTime\" and add a property called `requestTime` to the [request object](/api/request).",
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-requesttime",
+          "guide/writing-middleware#example",
+          "guide/overriding-express-api#extending-the-api-in-typescript",
+          "guide/debugging#middleware-and-route-handlers",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-requesttime",
+          "guide/writing-middleware#example",
+          "guide/overriding-express-api#extending-the-api-in-typescript"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/writing-middleware#middleware-function-requesttime",
+          "guide/writing-middleware#example",
+          "guide/overriding-express-api#extending-the-api-in-typescript"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q37",
+    "question": "What version of Node.js does Express 5 require?",
+    "references": [
+      "18 or higher",
+      "Node.js 18",
+      "18"
+    ],
+    "gold": [
+      "starter/faq#what-version-of-node-js-does-express-require",
+      "starter/installing#installing"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "This channel requires `router` 2.3.0 or later, which new installs of Express 5 get by default.",
+        "retrieved": [
+          "starter/faq#what-version-of-node-js-does-express-require",
+          "guide/debugging#middleware-and-route-handlers",
+          "starter/installing#installing",
+          "starter/generator#express-application-generator",
+          "guide/using-middleware#third-party-middleware"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/faq#what-version-of-node-js-does-express-require",
+          "guide/debugging#middleware-and-route-handlers",
+          "starter/installing#installing"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Express in the myapp directory, click the  button on the top right corner of the page.",
+        "retrieved": [
+          "starter/faq#what-version-of-node-js-does-express-require",
+          "guide/debugging#middleware-and-route-handlers",
+          "starter/installing#installing"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q39",
+    "question": "What port does the hello world example listen on?",
+    "references": [
+      "3000"
+    ],
+    "gold": [
+      "starter/hello-world#hello-world-example"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "This app starts a server and listens on port 3000 for connections.",
+        "retrieved": [
+          "starter/hello-world#hello-world-example",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/routing#routing",
+          "guide/writing-middleware#example",
+          "starter/basic-routing#basic-routing"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "callback function",
+        "retrieved": [
+          "starter/hello-world#hello-world-example",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/routing#routing"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "logging_methods",
+        "retrieved": [
+          "starter/hello-world#hello-world-example",
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/routing#routing"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q40",
+    "question": "Which built-in middleware serves static files such as images and CSS?",
+    "references": [
+      "express.static",
+      "express.static()"
+    ],
+    "gold": [
+      "starter/static-files#serving-static-files-in-express",
+      "guide/using-middleware#built-in-middleware"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "To serve static files such as images, CSS files, and JavaScript files, use the `express.static` built-in middleware function in Express.",
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/using-middleware#built-in-middleware",
+          "starter/examples#express-examples",
+          "guide/routing#wildcards",
+          "starter/generator#express-application-generator"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "express.static",
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/using-middleware#built-in-middleware",
+          "starter/examples#express-examples"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "express.static",
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/using-middleware#built-in-middleware",
+          "starter/examples#express-examples"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q42",
+    "question": "Which Node.js module do Node.js and Express publish request events through?",
+    "references": [
+      "diagnostics_channel",
+      "node:diagnostics_channel"
+    ],
+    "gold": [
+      "guide/debugging#diagnostics-channels",
+      "guide/debugging#http-requests"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Node.js and Express publish events through the [diagnostics_channel](https://nodejs.org/api/diagnostics_channel.html) module.",
+        "retrieved": [
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#http-requests",
+          "guide/debugging#debugging-the-http-layer",
+          "guide/debugging#using-the-node-js-inspector",
+          "guide/debugging#advanced-options"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "diagnostics_channel",
+        "retrieved": [
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#http-requests",
+          "guide/debugging#debugging-the-http-layer"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "diagnostics_channel",
+        "retrieved": [
+          "guide/debugging#diagnostics-channels",
+          "guide/debugging#http-requests",
+          "guide/debugging#debugging-the-http-layer"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q43",
+    "question": "Which signature must a template engine conform to for Express to support it?",
+    "references": [
+      "(path, locals, callback)"
+    ],
+    "gold": [
+      "starter/faq#which-template-engines-does-express-support"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Express supports any template engine that conforms with the `(path, locals, callback)` signature.",
+        "retrieved": [
+          "starter/faq#which-template-engines-does-express-support",
+          "guide/using-template-engines#using-template-engines-with-express",
+          "starter/generator#express-application-generator",
+          "guide/using-middleware#error-handling-middleware",
+          "guide/routing#response-methods"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/faq#which-template-engines-does-express-support",
+          "guide/using-template-engines#using-template-engines-with-express",
+          "starter/generator#express-application-generator"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "starter/faq#which-template-engines-does-express-support",
+          "guide/using-template-engines#using-template-engines-with-express",
+          "starter/generator#express-application-generator"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q44",
+    "question": "Does Express bundle its own TypeScript type definitions?",
+    "references": [
+      "no"
+    ],
+    "gold": [
+      "starter/installing#typescript"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Express is written in JavaScript and does not bundle its own type definitions.",
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/overriding-express-api#extending-the-api-in-typescript",
+          "guide/overriding-express-api#methods",
+          "guide/writing-middleware#middleware-function-requesttime",
+          "guide/error-handling#errors-in-synchronous-code"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/overriding-express-api#extending-the-api-in-typescript",
+          "guide/overriding-express-api#methods"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/overriding-express-api#extending-the-api-in-typescript",
+          "guide/overriding-express-api#methods"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": "no",
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "q45",
+    "question": "Which framework is suggested for an Express-based approach centered around models?",
+    "references": [
+      "LoopBack"
+    ],
+    "gold": [
+      "starter/faq#how-do-i-define-models"
+    ],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "See [LoopBack](https://loopback.io/) for an Express-based framework that is centered around models.",
+        "retrieved": [
+          "starter/faq#how-do-i-define-models",
+          "starter/installing#installing",
+          "guide/writing-middleware#configurable-middleware",
+          "guide/using-middleware#using-middleware",
+          "guide/using-template-engines#using-template-engines-with-express"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "LoopBack",
+        "retrieved": [
+          "starter/faq#how-do-i-define-models",
+          "starter/installing#installing",
+          "guide/writing-middleware#configurable-middleware"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "LoopBack",
+        "retrieved": [
+          "starter/faq#how-do-i-define-models",
+          "starter/installing#installing",
+          "guide/writing-middleware#configurable-middleware"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u01",
+    "question": "How do I configure Express to use HTTP/3 with QUIC?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/debugging#debugging-the-http-layer",
+          "starter/faq#how-can-i-authenticate-users",
+          "guide/using-template-engines#using-template-engines-with-express",
+          "guide/routing#route-paths"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/debugging#debugging-the-http-layer",
+          "starter/faq#how-can-i-authenticate-users"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "starter/static-files#serving-static-files-in-express",
+          "guide/debugging#debugging-the-http-layer",
+          "starter/faq#how-can-i-authenticate-users"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u02",
+    "question": "What is the default session timeout in express-session?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Refer to [cookie-session](https://github.com/expressjs/cookie-session) and [compression](https://github.com/expressjs/compression) for examples of configurable middleware.",
+        "retrieved": [
+          "guide/writing-middleware#configurable-middleware",
+          "starter/examples#express-examples",
+          "guide/error-handling#the-default-error-handler",
+          "guide/overriding-express-api#prototype",
+          "starter/installing#installing"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/writing-middleware#configurable-middleware",
+          "starter/examples#express-examples",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/writing-middleware#configurable-middleware",
+          "starter/examples#express-examples",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u03",
+    "question": "How do I connect Express to a PostgreSQL connection pool with pg?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "starter/hello-world#hello-world-example",
+          "guide/error-handling#the-default-error-handler",
+          "guide/using-middleware#middleware-without-a-mount-path",
+          "guide/writing-middleware#example"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "starter/hello-world#hello-world-example",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#debugging-the-http-layer",
+          "starter/hello-world#hello-world-example",
+          "guide/error-handling#the-default-error-handler"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u04",
+    "question": "Which GraphQL server does Express ship with?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/debugging#http-requests",
+          "starter/basic-routing#basic-routing",
+          "starter/hello-world#hello-world-example",
+          "guide/behind-proxies#express-behind-proxies"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/debugging#http-requests",
+          "starter/basic-routing#basic-routing"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "What is the name of the debug module that Express uses internally?",
+        "retrieved": [
+          "guide/debugging#using-debug-in-your-own-code",
+          "guide/debugging#http-requests",
+          "starter/basic-routing#basic-routing"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u05",
+    "question": "How do I enable server-side rendering with React in Express?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "Other built-in channels cover the rest of the request lifecycle, such as `http.server.response.finish`, and the client side of `http.request` calls.",
+        "retrieved": [
+          "guide/debugging#http-requests",
+          "guide/debugging#using-debug-in-your-own-code",
+          "starter/faq#how-do-i-render-plain-html",
+          "guide/using-middleware#router-level-middleware",
+          "guide/using-template-engines#using-template-engines-with-express"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#http-requests",
+          "guide/debugging#using-debug-in-your-own-code",
+          "starter/faq#how-do-i-render-plain-html"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/debugging#http-requests",
+          "guide/debugging#using-debug-in-your-own-code",
+          "starter/faq#how-do-i-render-plain-html"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u06",
+    "question": "What is the maximum number of routes an Express app can register?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "starter/generator#express-application-generator",
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/routing#routing",
+          "starter/basic-routing#basic-routing",
+          "guide/behind-proxies#express-behind-proxies"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": "application generator tool",
+        "retrieved": [
+          "starter/generator#express-application-generator",
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/routing#routing"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "Express app object that corresponds to HTTP methods",
+        "retrieved": [
+          "starter/generator#express-application-generator",
+          "guide/using-middleware#using-different-options-per-route",
+          "guide/routing#routing"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u11",
+    "question": "How do I write a Jest test for an Express route?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": "[Express Playground Router](https://bjohansebas.github.io/playground-router/) is a handy tool for testing basic Express routes, although it does not support pattern matching.",
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/error-handling#error-handling",
+          "guide/error-handling#errors-in-asynchronous-code",
+          "starter/installing#typescript",
+          "guide/debugging#advanced-options"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/error-handling#error-handling",
+          "guide/error-handling#errors-in-asynchronous-code"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/routing#route-paths",
+          "guide/error-handling#error-handling",
+          "guide/error-handling#errors-in-asynchronous-code"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u13",
+    "question": "How do I configure CORS for a single origin in Express?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/routing#app-route",
+          "guide/using-middleware#using-different-options-per-route",
+          "starter/hello-world#hello-world-example",
+          "guide/routing#named-parameters"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/routing#app-route",
+          "guide/using-middleware#using-different-options-per-route"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "starter/installing#typescript",
+          "guide/routing#app-route",
+          "guide/using-middleware#using-different-options-per-route"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u14",
+    "question": "How do I compress responses with Brotli in Express?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "starter/faq#how-do-i-handle-404-responses",
+          "guide/error-handling#writing-error-handlers",
+          "guide/using-middleware#middleware-without-a-mount-path",
+          "guide/writing-middleware#example",
+          "guide/using-middleware#third-party-middleware"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "starter/faq#how-do-i-handle-404-responses",
+          "guide/error-handling#writing-error-handlers",
+          "guide/using-middleware#middleware-without-a-mount-path"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": "error-handling function",
+        "retrieved": [
+          "starter/faq#how-do-i-handle-404-responses",
+          "guide/error-handling#writing-error-handlers",
+          "guide/using-middleware#middleware-without-a-mount-path"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  },
+  {
+    "id": "u15",
+    "question": "What is the recommended way to hash passwords in Express?",
+    "references": [],
+    "gold": [],
+    "runs": {
+      "bm25-extractive": {
+        "answer": null,
+        "retrieved": [
+          "guide/error-handling#errors-in-asynchronous-code",
+          "starter/faq#how-can-i-authenticate-users",
+          "guide/overriding-express-api#prototype",
+          "starter/faq#how-do-i-setup-an-error-handler",
+          "guide/using-middleware#error-handling-middleware"
+        ]
+      },
+      "bm25-flan-t5-base": {
+        "answer": null,
+        "retrieved": [
+          "guide/error-handling#errors-in-asynchronous-code",
+          "starter/faq#how-can-i-authenticate-users",
+          "guide/overriding-express-api#prototype"
+        ]
+      },
+      "bm25-flan-t5-small": {
+        "answer": null,
+        "retrieved": [
+          "guide/error-handling#errors-in-asynchronous-code",
+          "starter/faq#how-can-i-authenticate-users",
+          "guide/overriding-express-api#prototype"
+        ]
+      },
+      "flan-t5-base-closed-book": {
+        "answer": null,
+        "retrieved": []
+      }
+    }
+  }
+]
