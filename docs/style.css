@@ -1,11 +1,11 @@
 :root {
-  --bg: #0e0e10;
-  --paper: #f3efe6;
-  --indigo: #4c5bff;
-  --lilac: #a9b1ff;
-  --mint: #7cf2a6;
-  --line: #33333b;
-  color-scheme: dark;
+  --bg: #fdfcf8;
+  --paper: #141412;
+  --indigo: #2536F6;
+  --lilac: #161613;
+  --mint: #161613;
+  --line: rgba(20,20,18,.15);
+  color-scheme: light;
   background: var(--bg);
   color: var(--paper);
   font:
@@ -84,7 +84,7 @@ h2 {
   line-height: 1;
 }
 p {
-  color: #c9c8c4;
+  color: #141412;
   max-width: 48ch;
 }
 .lead p {
@@ -103,7 +103,7 @@ small,
 .axis,
 .legend,
 .key {
-  color: #b4b4be;
+  color: #5d5e5b;
 }
 button,
 select {
@@ -117,7 +117,7 @@ select {
 }
 select {
   display: block;
-  border-bottom: 1px solid #666670;
+  border-bottom: 1px solid #5d5e5b;
   color: var(--paper);
   width: 100%;
   max-width: 100%;
@@ -163,7 +163,7 @@ strong span {
 }
 .summary p {
   font-size: 15px;
-  color: #babac2;
+  color: #5d5e5b;
   margin: 4px 0 14px;
 }
 .legend {
@@ -181,7 +181,7 @@ strong span {
   height: 170px;
   position: relative;
   gap: 2px;
-  border-bottom: 1px solid #767681;
+  border-bottom: 1px solid #5d5e5b;
 }
 .hist i {
   background: var(--indigo);
@@ -189,7 +189,7 @@ strong span {
   min-width: 0;
 }
 .hist i.inside {
-  background: #8e99ff;
+  background: #2536F6;
 }
 .hist i:hover {
   background: var(--paper);
@@ -198,14 +198,14 @@ strong span {
   position: absolute;
   inset: 0 auto 0 50%;
   content: "";
-  border-left: 1px dashed #f3efe685;
+  border-left: 1px dashed #14141285;
 }
 .axis {
   margin: 8px 0;
 }
 .chart p {
   font-size: 13px;
-  color: #b4b4be;
+  color: #5d5e5b;
 }
 .sectionHead {
   margin: 8vh 0 20px;
@@ -246,7 +246,7 @@ summary:hover {
   color: var(--lilac);
 }
 .score {
-  color: #adadb6;
+  color: #5d5e5b;
 }
 .evidence {
   display: grid;
@@ -264,7 +264,7 @@ summary:hover {
 }
 .evidence code {
   font-size: 12px;
-  color: #b4b4be;
+  color: #5d5e5b;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -336,3 +336,12 @@ footer a {
     min-width: 0;
   }
 }
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+body h1 { font:400 clamp(72px,12vw,170px)/1.1 "Instrument Serif",serif; letter-spacing:-.03em; text-transform:none }
+body h1 span { color:#2536f6 }
+header { border-bottom:1px solid var(--line) }
+body h2 {font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(32px,4vw,54px); letter-spacing:-.02em }

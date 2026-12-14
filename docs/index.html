@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="en">
+  <link rel="stylesheet" href="./motion.css"/>
+  <link rel="stylesheet" href="./cues.css"/><script src="./cues.js" defer></script>
   <meta charset="utf-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0E0E10" />
+  <meta name="theme-color" content="#fdfcf8" />
   <title>evalkit — Karthik Uppari</title>
   <link rel="stylesheet" href="style.css" />
   <header>
     <a href="https://karthikuppari.vercel.app/#lab">← Karthik Uppari</a
     ><a href="https://github.com/karthik1122-code/evalkit">Source ↗</a>
-  </header>
+  <button type="button" hidden data-sound="" aria-label="Enable sound">
+<svg viewBox="0 0 20 20" aria-hidden="true">
+<path d="M2 8h3l5-5v14l-5-5H2z"/>
+<path class="on" d="M13 7q3 3 0 6M15 4q6 6 0 12"/>
+<path class="off" d="M13 8l5 5m0-5-5 5"/>
+</svg></button></header>
   <main>
     <div class="lead">
       <h1>evalkit<span>.</span></h1>
@@ -56,5 +64,7 @@
       <a download href="express.json">Download data ↓</a>
     </footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="./motion.js"></script>
   <script src="app.js"></script>
 </html>

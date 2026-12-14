@@ -129,6 +129,7 @@ function update() {
     element("p", "Light bars mark the middle 95% of resampled differences."),
   );
   $("result").replaceChildren(summary, graph);
+  window.labMotion?.evaluate();
   $("definition").textContent = definitions[m];
   trace();
 }
