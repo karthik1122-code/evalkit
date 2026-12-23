@@ -5,15 +5,16 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = [.22, 1, .36, 1];
 const below = el => el.getBoundingClientRect().top > innerHeight * .92;
 
-/** Splits a headline into words that rise out of a soft blur, in reading order. */
+/** Drops the letters in a shuffled order and lets them settle, like the redraws piling up below. */
 function headline(el, delay = 0) {
   const words = [];
   const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.data.split(/(\s+)/).forEach(t => { if (!t.trim()) { if (t) f.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = t; words.push(s); f.append(s); }); n.replaceWith(f); }
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.data.split(/(\s+)/).forEach(t => { if (!t.trim()) { if (t) f.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.textContent = t; words.push(s); f.append(s); }); n.replaceWith(f); }
     else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
   });
   walk(el);
-  animate(words, { opacity: [0, 1], y: ['.5em', 0], filter: ['blur(10px)', 'blur(0px)'] }, { duration: .9, delay: stagger(.055, { startDelay: delay }), ease: EASE });
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); if (el.tagName[0] === 'H') words.forEach(w => { const t = w.textContent; w.setAttribute('aria-hidden', 'true'); w.replaceChildren(...[...t].map(c => { const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.textContent = c; return s; })); });
+  const all = words.flatMap(w => [...w.children]); all.forEach((c, i) => animate(c, { y: ['-1.5em', 0], opacity: [0, 1], rotate: [((i * 37) % 40) - 20, 0] }, { type: 'spring', stiffness: 330, damping: 17, delay: delay + ((i * 7) % all.length) * .024 }));
 }
 
 export function reveal() {
