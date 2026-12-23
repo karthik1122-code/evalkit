@@ -99,7 +99,7 @@ $('#use').onclick = () => { let data; try { data = JSON.parse($('#json').value);
 function example() { mine = false; load(sample, Object.keys(NAMES)); $('#msg').textContent = ''; $('#back').hidden = true; }
 $('#back').onclick = () => { example(); setup(); $('#test').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); };
 const paper = $('.paper'); for (const t of ['dragover', 'dragleave', 'drop']) paper.addEventListener(t, async e => { e.preventDefault(); paper.classList.toggle('over', t === 'dragover'); if (t === 'drop') { const f = e.dataTransfer.files[0]; if (f) { $('#json').value = await f.text(); $('#use').click(); } } });
-$('#copy').onclick = async () => { const b = $('#copy'); try { await navigator.clipboard.writeText($('#code').textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#code')); b.textContent = 'Selected'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+$('#copy').onclick = async () => { const c = $('#code'), t = c.textContent; try { await navigator.clipboard.writeText(t); c.textContent = 'Copied'; setTimeout(() => { c.textContent = t; }, 1400); } catch { getSelection().selectAllChildren(c); } };
 
 reveal();
 try { const r = await fetch('express.json'); if (!r.ok) throw Error(r.status); sample = await r.json(); example(); setup(); let last = cv.clientWidth; new ResizeObserver(() => { if (cv.clientWidth === last) return; last = cv.clientWidth; run++; cancelAnimationFrame(frame); if (!all.length || !set.length) return; band = interval(all); lay(); rest(dots.length); paint(); verdict(); }).observe(cv); }

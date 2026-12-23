@@ -29,13 +29,10 @@
   <div class="win"><div class="pick"><label class="sr" for="run">New version</label><select id="run"></select><span>against</span><label class="sr" for="base">Old version</label><select id="base"></select><label class="sr" for="metric">Scoring</label><select id="metric"><option value="exact">Exact answer</option><option value="f1">Shared words</option><option value="refusal">Knew when to answer</option></select><div class="seg" id="filter" role="group" aria-label="Show"></div></div>
     <div class="board" id="board"></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Answers"><table><thead><tr><th scope="col">Question</th><th scope="col">Right answer</th><th scope="col" id="ha"></th><th scope="col" id="hb"></th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
-<section class="yours" id="yours"><div><h2>Try it on your own results</h2><p>Paste the answers from two versions of your AI, or drop a JSON file on the box. Nothing leaves your browser.</p><div class="go"><button class="btn blue" id="use" type="button">Test my results</button><button class="btn" id="back" type="button" hidden>Back to the example</button></div><p class="say2" id="msg" role="status"></p></div>
+<section class="yours" id="yours"><div><h2>Try it on your own results</h2><p>Paste the answers from two versions of your AI, or drop a JSON file on the box. Nothing leaves your browser.</p><div class="go"><button class="btn blue" id="use" type="button">Test my results</button><button class="btn" id="back" type="button" hidden>Back to the example</button></div><p class="say2" id="msg" role="status"></p><p class="term">Prefer the terminal? It’s one file with nothing to install.<button id="copy" type="button" title="Copy"><code id="code">python3 evalkit.py results.json --run new --base old</code></button></p></div>
   <div class="paper"><label for="json">results.json</label><textarea id="json" spellcheck="false" wrap="off"></textarea></div></section>
-<section class="end"><p>The sample is 36 questions about Express 5, answered by four saved systems. It’s small, so the margins are wide. That is the point of checking.</p><div class="code"><pre id="code">git clone https://github.com/karthik1122-code/evalkit
-cd evalkit
-python3 evalkit.py results.json --run new --base old</pre><button class="btn" id="copy" type="button">Copy</button></div></section>
 </main>
-<footer><span>Built by <a href="https://karthikuppari.vercel.app/">Karthik Uppari</a></span><span>No installs. Python’s standard library and one JSON file.</span></footer>
+<footer><span>Built by <a href="https://karthikuppari.vercel.app/">Karthik Uppari</a></span><span>The sample is 36 questions about Express 5. It’s small, so the margins are wide. That’s the point of checking.</span></footer>
 <script type="module" src="site.js"></script>
 </body>
 </html>
