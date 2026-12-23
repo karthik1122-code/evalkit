@@ -1,70 +1,41 @@
 <!doctype html>
 <html lang="en">
-  <link rel="stylesheet" href="./motion.css"/>
-  <link rel="stylesheet" href="./cues.css"/><script src="./cues.js" defer></script>
-  <meta charset="utf-8" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fdfcf8" />
-  <title>evalkit — Karthik Uppari</title>
-  <link rel="stylesheet" href="style.css" />
-  <header>
-    <a href="https://karthikuppari.vercel.app/#lab">← Karthik Uppari</a
-    ><a href="https://github.com/karthik1122-code/evalkit">Source ↗</a>
-  <button type="button" hidden data-sound="" aria-label="Enable sound">
-<svg viewBox="0 0 20 20" aria-hidden="true">
-<path d="M2 8h3l5-5v14l-5-5H2z"/>
-<path class="on" d="M13 7q3 3 0 6M15 4q6 6 0 12"/>
-<path class="off" d="M13 8l5 5m0-5-5 5"/>
-</svg></button></header>
-  <main>
-    <div class="lead">
-      <h1>evalkit<span>.</span></h1>
-      <p>
-        Does retrieval help the same model answer more questions? Compare
-        recorded runs on the Express 5 test set and inspect the evidence.
-      </p>
-    </div>
-    <div class="controls">
-      <label>Candidate<select id="run"></select></label>
-      <button id="swap" aria-label="Swap candidate and baseline">⇄</button>
-      <label>Baseline<select id="base"></select></label>
-      <label
-        >Score<select id="metric">
-          <option value="exact">Exact match</option>
-          <option value="refusal">Refusal accuracy</option>
-          <option value="f1">Token F1</option>
-        </select></label
-      >
-    </div>
-    <section aria-label="Comparison" id="result" aria-live="polite">
-      Loading local test set…
-    </section>
-    <section class="audit">
-      <div class="sectionHead">
-        <h2>Question trace</h2>
-        <label
-          >Show<select id="filter">
-            <option value="all">All pairs</option>
-            <option value="up">Candidate wins</option>
-            <option value="down">Baseline wins</option>
-            <option value="tie">Ties</option>
-          </select></label
-        >
-      </div>
-      <p id="definition"></p>
-      <div id="trace"></div>
-    </section>
-    <footer>
-      <p>
-        Replay of saved predictions. Each bootstrap sample draws whole question
-        pairs with replacement. The percentile interval measures sampling
-        uncertainty on this small test set, not performance across all domains.
-      </p>
-      <a download href="express.json">Download data ↓</a>
-    </footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
-  <script src="./motion.js"></script>
-  <script src="app.js"></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evalkit: is it better, or just lucky?</title>
+<meta name="description" content="evalkit compares two versions of an AI on the same questions, then redraws the test thousands of times to see if the win is real.">
+<meta property="og:title" content="evalkit: is it better, or just lucky?">
+<meta property="og:description" content="Compare two versions of an AI on the same questions, and find out if the win is real.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#test">Skip to the test</a>
+<header class="nav"><a class="logo" href="./"><img src="icon.svg" width="28" height="28" alt="">evalkit</a><nav aria-label="Main"><a href="#answers">Answers</a><a href="#yours">Use your own</a><a href="https://github.com/karthik1122-code/evalkit#readme">Docs</a></nav><a class="btn" href="https://github.com/karthik1122-code/evalkit">Source code</a></header>
+<main>
+<section class="hero" id="test" aria-label="The test">
+  <div class="say"><h1>Is it better, <span>or just lucky?</span></h1><p data-first>Your AI’s score went up. evalkit redraws the test 5,000 times, picking the questions again each time, to see if the lead holds.</p>
+  <div class="asks" role="group" aria-label="Pick a comparison" id="asks" data-first></div></div>
+  <div class="field" id="field"><canvas id="pile" role="img" aria-label="Every redraw as a dot, placed by how far apart the two versions scored"></canvas><div class="axis" id="axis" aria-hidden="true"></div><p id="tip" hidden></p>
+    <div class="tell"><p class="verdict" id="verdict" aria-live="polite"><b>Loading the test</b><span></span></p><button class="btn blue" id="many" type="button">Redraw it again</button></div></div>
+  <p class="key"><span><i class="k1"></i>New version ahead</span><span><i class="k2"></i>Old version ahead, or level</span><span class="long">Each dot is one redraw</span></p>
+</section>
+<section class="answers" id="answers"><div class="intro"><h2>See where the lead comes from</h2><p id="note"></p></div>
+  <div class="win"><div class="pick"><label class="sr" for="run">New version</label><select id="run"></select><span>against</span><label class="sr" for="base">Old version</label><select id="base"></select><label class="sr" for="metric">Scoring</label><select id="metric"><option value="exact">Exact answer</option><option value="f1">Shared words</option><option value="refusal">Knew when to answer</option></select><div class="seg" id="filter" role="group" aria-label="Show"></div></div>
+    <div class="board" id="board"></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Answers"><table><thead><tr><th scope="col">Question</th><th scope="col">Right answer</th><th scope="col" id="ha"></th><th scope="col" id="hb"></th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<section class="yours" id="yours"><div><h2>Try it on your own results</h2><p>Paste the answers from two versions of your AI, or drop a JSON file on the box. Nothing leaves your browser.</p><div class="go"><button class="btn blue" id="use" type="button">Test my results</button><button class="btn" id="back" type="button" hidden>Back to the example</button></div><p class="say2" id="msg" role="status"></p></div>
+  <div class="paper"><label for="json">results.json</label><textarea id="json" spellcheck="false" wrap="off"></textarea></div></section>
+<section class="end"><p>The sample is 36 questions about Express 5, answered by four saved systems. It’s small, so the margins are wide. That is the point of checking.</p><div class="code"><pre id="code">git clone https://github.com/karthik1122-code/evalkit
+cd evalkit
+python3 evalkit.py results.json --run new --base old</pre><button class="btn" id="copy" type="button">Copy</button></div></section>
+</main>
+<footer><span>Built by <a href="https://karthikuppari.vercel.app/">Karthik Uppari</a></span><span>No installs. Python’s standard library and one JSON file.</span></footer>
+<script type="module" src="site.js"></script>
+</body>
 </html>

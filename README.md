@@ -4,7 +4,7 @@
 
 **Does retrieval help FLAN-T5 base answer Express 5 questions?** On 26 answerable questions, the BM25-assisted run matched 10 references. The closed-book run matched one. The paired difference was **+34.6 percentage points** with a bootstrap 95% interval of **+15.4 to +53.8 points**.
 
-The dashboard lets you swap the two runs, try the small and extractive baselines, filter disagreements and inspect every prediction. All computations happen locally.
+The page in `docs/` compares any two of the four systems, drops one dot for each of the 5,000 resamples, lists every answer, and takes your own results as pasted or dropped JSON. Everything runs in the browser.
 
 ## Reproduce the comparison
 
@@ -15,10 +15,11 @@ python3 evalkit.py
 python3 evalkit.py --metric refusal
 python3 evalkit.py --run bm25-flan-t5-small --base bm25-flan-t5-base --metric f1
 python3 -m unittest discover -v
+node --test tests/parity.test.mjs
 python3 -m http.server 8000 --directory docs
 ```
 
-Open [localhost:8000](http://localhost:8000). The static site fetches a relative JSON file over HTTP. It works from a subdirectory and requires no API keys.
+Open [localhost:8000](http://localhost:8000). The static site fetches a relative JSON file over HTTP. It works from a subdirectory and requires no API keys. To put it online, point any static host at `docs/`. Page motion is [Motion](https://motion.dev) (MIT, bundled).
 
 ## Bring your own saved predictions
 
@@ -54,4 +55,4 @@ The paired bootstrap resamples question-level differences with replacement. Both
 
 This implementation reconstructs an evaluation workflow from an archived Express 5 QA report. It replays 144 saved predictions across four systems and 36 questions, including ten unanswerable prompts. It does not rerun model inference. The paired comparison against closed-book FLAN-T5 base is computed from the individual responses, independently of the report's extractive baseline intervals.
 
-To rebuild the dataset from a local copy of the linked report, run `python3 import_report.py path/to/evalkit-report.html`. The test suite checks per-question exact-match and refusal labels against the original report, validates inputs, and covers bootstrap reproducibility and cache behavior.
+To rebuild the dataset from a local copy of the linked report, run `python3 import_report.py path/to/evalkit-report.html`. The test suite checks per-question exact-match and refusal labels against the original report, validates inputs, and covers bootstrap reproducibility and cache behavior. `tests/parity.test.mjs` checks that the page and `evalkit.py` give the same gap and interval for every pair of systems and every score the page offers.
