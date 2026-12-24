@@ -25,3 +25,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;ma
 @media (max-width:900px){.field{flex:none}.field{min-height:0}.field canvas{position:relative;inset:auto;flex:none;height:300px;order:2}.axis{position:relative;order:3}.tell,.flip .tell{position:static;width:auto;text-align:center;padding:22px 16px 8px;order:1}.verdict span{min-height:3em;max-width:30em;margin-inline:auto}#tip{top:auto;bottom:300px}.intro,.yours{grid-template-columns:minmax(0,1fr)}.seg{margin-left:0}.lane{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.bars{grid-column:1/-1;order:3}}
 @media (max-width:640px){.nav nav{display:none}.nav .btn{margin-left:auto}.asks{display:grid;border-radius:26px;width:100%}.asks button{justify-content:center}.pick span,.key .long{display:none}.pick select{flex:1 1 40%}.verdict span{min-height:4.5em}.q{height:24px;border-radius:4px}table{min-width:720px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* Big windows get a bigger page, not wider margins. */
+:root{--z:1}@media(min-width:1600px) and (min-height:820px){:root{--z:1.14}}@media(min-width:1840px) and (min-height:900px){:root{--z:1.26}}@media(min-width:2300px) and (min-height:1150px){:root{--z:1.55}}
+@media(min-width:1600px){.nav,.say,.tell,.key,.answers,.yours,footer{zoom:var(--z)}.hero{min-height:min(calc(100svh - 76px*var(--z)),1200px)}}
